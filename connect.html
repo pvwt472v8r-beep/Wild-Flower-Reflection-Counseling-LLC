@@ -4,11 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#d1e6e3">
-    <meta name="description" content="Connect with Christine Kayga through her professional profiles. Explore individual counseling inquiries and LPCC supervision contact options.">
+    <meta name="description" content="Explore counseling and LPCC supervision inquiry options for Christine Kayga at WildFlower Reflection Counseling.">
     <title>Connect with Christine | WildFlower Reflection Counseling</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=wildflower-centered-bio">
+    <link rel="stylesheet" href="styles.css?v=inquiry-insurance">
     <script src="script.js" defer></script>
+    <script src="contact.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -60,7 +61,42 @@
               <div class="profile-actions"><a class="button" href="https://www.psychologytoday.com/profile/979548" target="_blank" rel="noopener noreferrer">Psychology Today <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
             </article>
           </div>
-          <p class="inquiry-note">Please confirm current availability, session format, service area, fees, and any insurance coverage directly before scheduling. For supervision, also confirm licensing requirements. This website does not collect inquiries or provide emergency support.</p>
+          <p class="inquiry-note">Please confirm current availability, session format, service area, fees, and any insurance coverage directly before scheduling. For supervision, also confirm licensing requirements.</p>
+        </div>
+      </section>
+      <section class="section container contact-section" id="inquiry-form" aria-labelledby="contact-title">
+        <div class="contact-intro">
+          <p class="eyebrow">SEND AN INQUIRY</p>
+          <h2 id="contact-title">Let's start with <em>a conversation.</em></h2>
+          <p>For counseling or supervision, share a brief inquiry or scheduling request. Please do not include sensitive personal information.</p>
+          <div class="contact-notice">
+            <h3>Emergency disclaimer</h3>
+            <p>Disclaimer: This communication form is not for mental health emergencies and as such is not monitored for emergencies. If you have a mental health emergency please call <a href="tel:911">911</a>, <a href="tel:988">988</a> (call or text) or visit your nearest mental health hospital/emergency room.</p>
+          </div>
+        </div>
+        <div class="contact-panel">
+          <div class="contact-notice privacy-notice" id="privacy-disclaimer">
+            <h3>Privacy &amp; confidentiality disclaimer</h3>
+            <p>Please be advised that submitting this form does not establish a therapist-client relationship. Information submitted through this form or communicated via standard website or email correspondence may not be fully secure. Please avoid including sensitive personal information in your submission.</p>
+          </div>
+          <p class="form-availability" id="form-availability" role="status">The inquiry form is not available yet. Please use the Psychology Today contact options above.</p>
+          <noscript><p class="form-availability">The inquiry form requires JavaScript. Please use the Psychology Today contact options above.</p></noscript>
+          <!-- Add Christine's approved Formspree endpoint before enabling submissions. -->
+          <form id="contact-form" data-endpoint="" aria-describedby="privacy-disclaimer form-availability">
+            <fieldset disabled>
+              <legend class="sr-only">Inquiry details</legend>
+              <div class="contact-fields">
+                <div class="form-field"><label for="first-name">First name</label><input id="first-name" name="first_name" type="text" autocomplete="given-name" maxlength="100" required></div>
+                <div class="form-field"><label for="last-name">Last name</label><input id="last-name" name="last_name" type="text" autocomplete="family-name" maxlength="100" required></div>
+                <div class="form-field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+                <div class="form-field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required></div>
+                <div class="form-field form-field-wide"><label for="subject">Subject</label><select id="subject" name="subject" required><option value="">Select an inquiry type</option><option value="Counseling">Counseling</option><option value="Supervision">Supervision</option></select></div>
+                <div class="form-field form-field-wide"><label for="message">Brief message</label><p class="field-help" id="message-help">Please use the space below to briefly describe your inquiry or schedule request. Do not include sensitive personal information.</p><textarea id="message" name="message" rows="5" maxlength="500" aria-describedby="message-help" required></textarea></div>
+              </div>
+              <button class="button" type="submit">Send inquiry <span aria-hidden="true">↗</span></button>
+            </fieldset>
+          </form>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite" tabindex="-1" hidden></p>
         </div>
       </section>
     </main>
