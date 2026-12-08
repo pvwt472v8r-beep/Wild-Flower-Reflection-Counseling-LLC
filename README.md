@@ -12,14 +12,13 @@ From the repository root, run `python3 -m http.server 8000` and open `http://loc
 - `counseling.html`: individual counseling, therapeutic approaches, insurance list, and related FAQs.
 - `supervision.html`: LPCC supervision and inquiry guidance.
 - `christine.html`: Christine's first-person bio, counseling approach and services, credentials, professional training, recognition badge, and professional profile links. Headway appears only in this page's Professional Profiles section.
-- `connect.html`: Psychology Today contact options and a disabled inquiry form awaiting an approved Formspree endpoint.
+- `connect.html`: Psychology Today contact options for counseling and supervision, plus emergency guidance.
 - `styles.css`: Linen & Riverstone palette with warm linen pages (`#FBF5EA`), dusty turquoise cards and sticky header (`#D1E6E3`), and deep river-teal navigation text and buttons (`#214C50`). Keep the stylesheet URL version in sync across all five pages when refreshing cached styles.
 - `script.js`: accessible mobile navigation, optional background video, and current copyright year.
-- `contact.js`: optional Formspree submission and on-page success/error feedback.
 - `image/Co Logo.jpg` and `image/WRC.jpg`: original supplied business logo and landscape photograph.
 - `image/*.webp`: resized, metadata-stripped derivatives used by the site. The responsive hero sources avoid serving the large originals; the bio portrait (`image/headshot2.jpg`), recognition badge (`image/badge.jpg`), and lower logo load lazily.
 
-The site uses system fonts and makes no requests to external font services, analytics, or embedded booking widgets. External professional profiles open in a new tab. Until the form is configured, it is disabled and the site does not collect inquiries.
+The site uses system fonts and makes no requests to external font services, analytics, or embedded booking widgets. External professional profiles open in a new tab. Inquiries are directed to Psychology Today; this site does not collect inquiries.
 
 Layouts adapt to phones, tablets, and desktops, with 44-pixel primary touch targets, a keyboard-operable mobile menu, native expandable FAQs, and reduced-motion support. Navigation and FAQs remain usable without JavaScript.
 
@@ -57,25 +56,11 @@ No videos are bundled or enabled yet. The page layouts reserve their dimensions,
 
 ## Checks
 
-Run `node --test tests/*.test.cjs` for focused video and inquiry-form tests. No dependencies are required.
-
-## Inquiry form setup
-
-The form is intentionally disabled: its `data-endpoint` in `connect.html` is empty and its fieldset is disabled by default, including without JavaScript. Until setup is complete, visitors can use the existing Psychology Today contact options. Do not remove the disabled attribute or add an HTML form action.
-
-Before enabling it:
-
-1. Select and configure a Formspree account and plan appropriate for the information that could be submitted. A privacy warning cannot prevent people from sending sensitive or protected health information. Review the provider's safeguards, applicable requirements, notification delivery, and any required agreements with Christine; do not assume a standard form is HIPAA-compliant.
-2. Set up Christine's recipient, confirm notifications reach her, and disable visitor autoresponse emails in Formspree. No email is sent to visitors by this website, but Formspree account settings can enable one.
-3. Replace the empty `data-endpoint` in `connect.html` with the actual `https://formspree.io/f/FORM_ID` URL. The client script enables the form only for that endpoint format; the endpoint is public and must not contain credentials.
-4. Test delivery and on-page confirmation with non-sensitive sample data, including invalid fields, network failure, and the counseling and supervision subjects. Confirm Christine can meet the 48-business-hour response expectation. The on-page acknowledgment appears only after Formspree accepts the submission; delivery, recipient notification, and response time depend on the configured service and practice.
-
-The form transmits name, email, phone, subject, and message to Formspree once configured. It does not send an automatic response email itself. Do not use real client information during tests.
+Run `node --test tests/*.test.cjs` for focused video tests. No dependencies are required.
 
 ## Before launch
 
-- Confirm Christine's preferred counseling intake route and supervision contact route. Configure and verify the Formspree service before enabling inquiries.
+- Confirm Christine's Psychology Today profile and contact options are current and usable for counseling and supervision inquiries.
 - Confirm the published credentials, bio, badge placement, and permission to publish the supplied images. No mission statement has been invented.
 - Confirm location, service area, session format, fees, licensing information, and any required legal disclosures. Confirm what “waitlist” means for Optum and United before describing it more specifically.
-- Confirm permission to publish the supplied images.
-- Choose hosting and a domain. Any static host can serve this repository directly; for GitHub Pages, select the `main` branch and repository root after the site changes are merged.
+- Confirm the intended public domain and hosting. The current GitHub Pages site publishes the `main` branch as a demo.
