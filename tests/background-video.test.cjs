@@ -1,10 +1,18 @@
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
+const { existsSync, readFileSync } = require("node:fs");
+const { join } = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 
 const script = readFileSync(require.resolve("../script.js"), "utf8");
 const settle = () => new Promise((resolve) => setImmediate(resolve));
+
+test("the homepage references the bundled inline video and keeps the still fallback", () => {
+  const homepage = readFileSync(require.resolve("../index.html"), "utf8");
+  assert.match(homepage, /<img class="hero-photo"[^>]+alt=""/);
+  assert.match(homepage, /<video class="background-video" data-src="video\/Wildflower1\.mp4" muted loop playsinline preload="none"/);
+  assert.equal(existsSync(join(__dirname, "../video/Wildflower1.mp4")), true);
+});
 
 class Element {
   constructor() {
