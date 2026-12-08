@@ -134,7 +134,7 @@ h2 { font-size: clamp(35px, 3.4vw, 47px); line-height: 1.18; letter-spacing: -1.
 .approach-grid .service-card .approach-name { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--turquoise-line); color: var(--patina); font-size: 13px; font-weight: 600; }
 .service-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; margin-bottom: 25px; }
 .service-tags > span { border: 1px solid var(--turquoise-line); border-radius: 20px; font-size: 11px; padding: 4px 12px; }
-.service-card .text-link { display: flex; padding-top: 15px; border-bottom: 0; border-top: 1px solid var(--turquoise-line); }
+.service-card-action { width: 100%; margin-top: auto; }
 .services-note { text-align: center; font-family: var(--serif); font-size: 14px; font-style: italic; margin: 28px 0 0; color: var(--muted); }
 .about-section { display: grid; grid-template-columns: 1fr 1fr; gap: 85px; align-items: center; }
 .about-art { padding: 22px; border: 1px solid var(--turquoise-line); border-radius: 5px; background: var(--turquoise); }
