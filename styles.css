@@ -78,6 +78,9 @@ h1 em, h2 em { font-weight: 400; color: var(--patina); }
 .hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-position, center); }
 .background-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
 .has-video .background-video { opacity: 1; }
+.hero--home .background-video { object-position: 60% center; }
+.hero--home .photo-frame::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, transparent 78%, var(--oat-deep) 100%); pointer-events: none; }
+.hero--home .photo-frame.has-video::after { background: linear-gradient(to bottom, transparent 78%, var(--oat-deep) 100%), linear-gradient(to right, #071b1bb3, #071b1b66 44%, transparent 75%); }
 .video-toggle { position: absolute; z-index: 2; bottom: 36px; right: clamp(20px, 4vw, 56px); min-height: 44px; width: max-content; max-width: calc(100% - 40px); padding: 9px 16px; border: 1px solid #ffffff80; border-radius: 4px; background: var(--patina); color: white; font-size: 12px; cursor: pointer; pointer-events: auto; }
 .video-toggle:hover { background: var(--patina-hover); }
 .video-toggle[hidden] { display: none; }

@@ -24,7 +24,7 @@ Layouts adapt to phones, tablets, and desktops, with 44-pixel primary touch targ
 
 ## Hero photos
 
-Each photo fills the entire hero behind the text, without a gradient or tint. `object-fit: cover` crops the square originals to the hero's shape. Page-specific `--hero-position` and `--hero-mobile-position` values in `styles.css` preserve the main focal points on desktop and mobile. Light text sits over the naturally darker left side, with a small text shadow rather than a photo overlay.
+Each photo fills the entire hero behind the text. The homepage adds a bottom gradient to blend into the values strip and a subtle left-side shade while the video is playing for readability; the other photos have no gradient or tint. `object-fit: cover` crops the square originals to the hero's shape. Page-specific `--hero-position` and `--hero-mobile-position` values in `styles.css` preserve the main focal points on desktop and mobile. Light text has a small text shadow.
 
 Each photo has a page-specific filename prefix:
 
@@ -40,7 +40,7 @@ For replacements, export metadata-stripped 640px, 1200px, and 1600px WebP versio
 
 ## Optional background videos
 
-Every page has one video-ready hero frame. Until approved footage is supplied, `data-src=""` remains empty: the responsive photo is displayed, the video control is hidden, and no video requests are made. Keep all essential meaning in the page text, not the decorative footage.
+Every page has one video-ready hero frame. The homepage uses `video/Wildflower1.mp4`; other pages retain empty `data-src` values, so their responsive photos are displayed without video requests. Keep all essential meaning in the page text, not the decorative footage.
 
 To enable a page's video:
 
@@ -52,7 +52,7 @@ Video is muted, looping, inline, and decorative. Playback is attempted only whil
 
 Reduced-motion and browser-reported data-saving preferences prevent automatic video loading and playback. Visitors can explicitly choose Play to load it anyway. Preference changes stop motion and restore the image. Autoplay denial or media errors restore the image and display an explanatory status with a retry option. With JavaScript disabled, only the image is shown.
 
-No videos are bundled or enabled yet. The page layouts reserve their dimensions, so adding footage does not shift content.
+The homepage video is 20 seconds, 720p, and approximately 8.9 MiB. Check loading on a real mobile connection and consider an optimized replacement if it is too slow. The page layout reserves its dimensions so loading footage does not shift content.
 
 ## Checks
 
